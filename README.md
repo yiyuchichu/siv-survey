@@ -1,5 +1,7 @@
 # 千岛湖低空巡检航路 · 播放测试
 
+**[参与 Q04 预实验并提交答卷](https://yiyuchichu.github.io/siv-survey/survey.html)**　此独立页面使用 540p 视频，向 Azure 提交答卷。提交后显示匿名回执，确认前可在原标签页重试。
+
 [打开轻量版](https://yiyuchichu.github.io/siv-survey/) · [对比原片](https://yiyuchichu.github.io/siv-survey/?quality=original)
 
 默认播放 H.264、960 × 540、24 帧/秒的轻量版。环绕 3.14 MB，试飞 0.53 MB。原片合计 23.21 MB。首页与四页预览使用同一档画质。以上大小只计两段视频，不含问卷题图。
