@@ -1,7 +1,7 @@
-import { version, clips, items, maps, feedback, details } from './items.js'
+import { clips, items, maps, feedback, details } from './items.js?v=540'
 const $ = s => document.querySelector(s)
 const main = $('main')
-import {home} from './playback.js'
+import {home} from './playback.js?v=540'
 let p
 function intro(){
   p={answers:{},watch:{},comment:''}

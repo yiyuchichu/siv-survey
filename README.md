@@ -1,6 +1,8 @@
 # 千岛湖低空巡检航路 · 播放测试
 
-[打开 GitHub Pages 测试站](https://yiyuchichu.github.io/siv-survey/)
+[打开轻量版](https://yiyuchichu.github.io/siv-survey/) · [对比原片](https://yiyuchichu.github.io/siv-survey/?quality=original)
+
+默认播放 H.264、960 × 540、24 帧/秒的轻量版。环绕 3.14 MB，试飞 0.53 MB。原片合计 23.21 MB。首页与四页预览使用同一档画质。以上大小只计两段视频，不含问卷题图。
 
 首次打开后，分别点击航线环绕和第一人称试飞，播放至片尾。可复制本机测得的两段结果。重复播放可能使用缓存。
 

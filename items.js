@@ -1,8 +1,9 @@
 export const version = 'V1.2-Q04'
 
+export const original = new URLSearchParams(location.search).get('quality')==='original'
 export const clips = {
-  route: ['航线环绕', 'Route_720p.mp4', 42],
-  flight: ['第一人称试飞', 'Flight_FPV.mp4', 5]
+  route: ['航线环绕', original?'Route_720p.mp4':'Route_540p.mp4', 42, original?'720p · 18.02 MB':'540p · 3.14 MB'],
+  flight: ['第一人称试飞', original?'Flight_FPV.mp4':'Flight_540p.mp4', 5, original?'1080p · 5.19 MB':'540p · 0.53 MB']
 }
 export const items = {
   height: ["从起点飞到终点，飞机的海拔大致怎么变？", "先降后升", "一直升高", "先升后降", "不太确定"],

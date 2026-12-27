@@ -7,6 +7,8 @@ section.test{padding:20px 5%}
 .test .tabs button{display:block;padding:9px 4px;font-size:15px}
 .test .tabs button[aria-pressed=false]{background:#edf3f1;color:#284a49}
 .tabs small{display:block;font-weight:400}
+.test .quality{color:var(--teal);display:inline-block;padding:8px 0}
+@media(max-width:410px){.test .tabs small{font-size:11px}.test .tabs button{padding:9px 1px}}
 .test .screen{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background:#112f36;margin-top:14px;border-radius:12px;overflow:hidden}
 .screen button{position:relative;background:#e2fff5;color:#084f4e}
 .screen button:hover{background:#fff}

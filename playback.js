@@ -1,4 +1,4 @@
-import {clips} from './items.js'
+import {clips, original} from './items.js?v=540'
 
 const sessions = {}
 const seconds = ms => (ms/1000).toFixed(2)+' 秒'
@@ -6,16 +6,17 @@ export function home(main,art,preview){
   main.classList.remove('study')
   main.innerHTML=`<div class="hero testhero">${art}
     <div class="eyebrow">千岛湖　/　低空巡检航路</div>
-    <h1>视频播放测试</h1><div class="meta">两段原片 · 约 23 MB · 无声</div></div>
+    <h1>视频播放测试</h1><div class="meta">${original?'原片 · 约 23.21 MB':'轻量版 · 约 3.67 MB'} · 无声</div></div>
     <section class="test">
-      <div class="tabs">${Object.entries(clips).map(([key,[name,,duration]])=>
-        `<button data-clip="${key}" aria-pressed="false">${name}<small>${duration} 秒 · ${key==='route'?'720p':'1080p'}</small></button>`).join('')}</div>
+      <div class="tabs">${Object.entries(clips).map(([key,[name,,duration,info]])=>
+        `<button data-clip="${key}" aria-pressed="false">${name}<small>${duration} 秒 · ${info}</small></button>`).join('')}</div>
       <div class="screen"></div>
       <p class="small" id="state" role="status"></p>
       <div class="stats"><div>首帧等待<strong id="first">—</strong></div><div>中途缓冲<strong id="count">—</strong></div><div>缓冲总时长<strong id="delay">—</strong></div></div>
       <p class="small">首次播放最有参考价值。播放中请勿拖动进度条或切换应用。重测可能会用到浏览器缓存。</p>
       <div class="actions"><button class="secondary" id="copy">复制测试结果</button><button id="preview">预览问卷　→</button></div>
       <p id="report" role="status" class="small"></p>
+      <p class="small"><a class="quality" href="?quality=${original?'light':'original'}" target="_blank" rel="noopener">在新页对比${original?'轻量版（3.67 MB）':'原片（23.21 MB）'} ↗</a></p>
       <p class="small">这份测试不收集答卷，播放指标仅显示在本机。</p>
     </section>`
   const $=s=>main.querySelector(s)
@@ -106,7 +107,7 @@ export function home(main,art,preview){
       const delay=r.result==='正在缓冲…'?$('#delay').textContent:seconds(r.delay)
       return label+' · '+r.result+' · 首帧 '+seconds(r.first)+' · 缓冲 '+r.stalls+' 次，共 '+delay
     })
-    const msg=lines.join('\n')
+    const msg=[original?'原片 · 720p / 1080p':'轻量版 · 540p',...lines].join('\n')
     const report=$('#report')
     report.textContent=msg
     try{await navigator.clipboard.writeText(msg);report.textContent='已复制\n'+msg}catch{}
