@@ -231,7 +231,7 @@ async function boot(){
   try{
     const cfg=await (await fetchWithTimeout('/api/study',{cache:'no-store'},35000)).json()
     if(cfg.media!=='540p'||cfg.version!==version || !['pilot','formal'].includes(cfg.mode)) throw Error()
-    $('#mode').textContent='正式问卷'
+
     pending='siv-azure-540-'+version+'-'+cfg.mode
     if(cfg.mode==='formal'){
       try{
