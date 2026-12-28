@@ -14,7 +14,12 @@ header,.bar,form{display:flex;align-items:center;justify-content:space-between;g
 header{border-bottom:1px solid #414952;padding-bottom:16px}h1{font-size:clamp(26px,5vw,36px);margin:4px 0 0}
 small,#mode{font-size:14px;color:#73daef}p,label,dt,time{color:#bdc8d2}
 input,button{font:inherit;padding:10px 16px;border:1px solid #49545f;border-radius:3px}
-label{width:100%}form{margin-top:32px}input{min-width:0;flex:1 1 220px;background:#20262c}
+label{width:100%}
+form{max-width:480px}
+#key{flex-basis:100%;width:100%}
+#remember{flex:none;min-width:18px;height:18px;accent-color:#64cbe3;margin:0}
+.remember{width:auto;display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer}
+@media(max-width:480px){form button{width:100%}}form{margin-top:32px}input{min-width:0;flex:1 1 220px;background:#20262c}
 button{cursor:pointer;background:#303a42;color:white}button[type=submit],#refresh{background:#64cbe3;color:#09222d;font-weight:600;border-color:transparent}
 button:disabled{opacity:.6}button:hover{filter:brightness(1.12)}
 :focus-visible{outline:3px solid #ffda69;outline-offset:3px}
@@ -29,7 +34,7 @@ div:first-child dd{font-size:68px;color:#88e5f5}#status{font-size:14px}#status.e
 <body>
 <main>
 <header><div><small>千岛湖低空巡检航路</small><h1>答卷统计</h1></div><span id="mode"></span></header>
-<form><label for="key">统计页访问密钥</label><input id="key" type="password" autocomplete="off" required maxlength="256"><button type="submit">查看统计</button></form>
+<form><label for="key">管理密码</label><input id="key" type="password" autocomplete="current-password" required maxlength="128"><label class="remember"><input id="remember" type="checkbox">在此设备上记住 30 天</label><button type="submit">登录</button></form>
 <section hidden>
 <dl>
 <div><dt>答卷总数</dt><dd id="total">—</dd></div>
@@ -41,8 +46,8 @@ div:first-child dd{font-size:68px;color:#88e5f5}#status{font-size:14px}#status.e
 <div class="bar"><button id="refresh">立即刷新</button><button id="exit">退出</button></div>
 <footer><p>同一编号从第二份起计为重复。旧答卷和无法保存编号的答卷归入无编号项。浏览器编号数不能直接当作人数。</p></footer>
 </section>
-<p role="status" id="status">密钥仅在本页打开期间使用。</p>
+<p role="status" id="status">请仅在私人设备上勾选。</p>
 </main>
-<script src="./admin.js?v=1" defer></script>
+<script src="./admin.js?v=2" defer></script>
 </body>
 </html>
