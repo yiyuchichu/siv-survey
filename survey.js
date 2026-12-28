@@ -35,12 +35,25 @@ function contours(){
   }).join('')
   return `<svg aria-hidden="true" viewBox="0 0 600 220" fill="none" stroke="#a5efda" preserveAspectRatio="xMaxYMid slice">${paths}<circle cx="435" cy="92" r="5" fill="#ffd585" stroke="none"/></svg>`
 }
+function projectBrowserId(){
+  const key='siv-survey:qiandaohu:browserId'
+  try{
+    let id=localStorage.getItem(key)
+    if(!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id)){
+      id=crypto.randomUUID()
+      localStorage.setItem(key,id)
+    }
+    if(localStorage.getItem(key)===id)return id
+  }catch{
+    // Storage may be blocked. Leave the optional field out.
+  }
+}
 function intro(){
   main.innerHTML = `<div class="hero">${contours()}<div class="eyebrow">千岛湖</div>
     <h1>低空巡检航路<br><span>观看体验</span></h1><div class="meta"><span>共 11 道单选题，约需 3 分钟。</span></div></div>
     <section><h2>请帮我们改进这两段动画</h2>
     <p>先看 42 秒的航线环绕，再看 5 秒的试飞。两段共约 3.67 MB，都没有声音，可以暂停、拖动和反复观看。我们想知道哪里容易看懂，哪里还需要改进。拿不准就选“不太确定”。</p>
-    <p class="small">参与自愿，提交前可随时关闭页面退出。仅用于课程研究。答卷将保存在境外的 Microsoft Azure，记录随机编号、屏幕宽度类别、回答、总用时及播放操作。请勿填写姓名、学号或联系方式。</p>
+    <p class="small">参与自愿，提交前可随时关闭页面退出。仅用于课程研究。答卷将保存在境外的 Microsoft Azure，记录随机编号、屏幕宽度类别、回答、总用时及播放操作。为识别重复填写，本问卷会在浏览器中保存一个随机编号，随答卷提交。请勿填写姓名、学号或联系方式。</p>
     <p class="small">请每人只填写一次。</p>
     <div class="actions"><label class="check"><input type="checkbox">我已了解以上说明，自愿参与</label>
     <button disabled>开始填写　→</button></div></section>`
@@ -48,6 +61,7 @@ function intro(){
   $('button').onclick = () => {
     started = performance.now()
     p.consent = true
+    p.browserId = projectBrowserId()
     p.screen=innerWidth<900?'compact':'wide'
     show('route')
   }
