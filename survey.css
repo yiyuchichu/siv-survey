@@ -1,0 +1,157 @@
+/* Participant page only. The contours in the cover are decorative. */
+:root{color-scheme:dark;--ink:#fafbfc;--muted:#bec7cf;--line:#454b52;--teal:#67dcff;--signal:#36d4ff}
+body{background:#101214;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+header,main,footer{width:min(920px,94%)}
+body:has(main.study) :is(header,footer){width:min(1240px,96%)}
+header{padding:18px 0;letter-spacing:.04em}
+.brand svg rect{rx:0;fill:#282d32}
+.brand path{stroke:white}
+.brand circle{fill:var(--signal)}
+#mode{border:0;padding:0;color:var(--muted);font-size:14px;font-weight:500}
+main{border:none;border-radius:0;background:#202327;box-shadow:0 12px 42px #0003}
+.hero{overflow:hidden;border-bottom:3px solid var(--signal);background:radial-gradient(ellipse at 88% 125%,#00699c,transparent 56%),#090c10;padding:36px 5% 28px}
+.hero svg{width:65%;stroke:#9fdbf1;opacity:.83;mask-image:linear-gradient(90deg,transparent 8%,#000 68%)}
+.hero svg circle{fill:var(--signal);stroke:#132431;stroke-width:2}
+.hero:before,.hero:after{position:absolute;content:"";pointer-events:none}
+.hero:before{inset:0;z-index:-1;background:linear-gradient(90deg,#090c10 15%,transparent 75%),linear-gradient(#d7efff10 1px,transparent 1px),linear-gradient(90deg,#d7efff10 1px,transparent 1px);background-size:auto,64px 64px,64px 64px}
+.hero:after{bottom:0;right:0;height:5px;width:24%;background:var(--signal)}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.08em}
+.eyebrow:before{content:"";width:25px;height:4px;background:currentColor;flex:none}
+.hero .eyebrow{color:#c7dae2;margin-bottom:20px}
+h1{font-size:clamp(26px,4.2vw,39px);font-weight:500;line-height:1.25;margin-bottom:22px;letter-spacing:.02em}
+h1 span{display:inline-block;position:relative;font-weight:900;font-size:1.53em;line-height:1.16;padding:0 .26em;letter-spacing:.02em}
+h1 span:before,h1 span:after{content:"";position:absolute;top:6%;bottom:6%;width:.13em;border:.075em solid var(--signal)}
+h1 span:before{left:0;border-right:0}
+h1 span:after{right:0;border-left:0}
+@media(min-width:760px){
+ h1 br{display:none}
+ h1 span{margin-left:.3em}
+ .hero svg{mask-image:linear-gradient(90deg,transparent 28%,#000 73%)}
+}
+.meta{color:white;flex-wrap:wrap;font-weight:500;border-top:1px solid #ffffff4d;padding-top:13px;font-size:15px}
+.meta span+span:before{content:none}
+.meta span{white-space:nowrap}
+main:not(.study) section{padding:clamp(22px,3vw,34px) 5%}
+h2{font-weight:800;line-height:1.4}
+p{color:#e5e9ed;text-wrap:pretty}
+.small{font-size:15px;line-height:1.75}
+.hero+section p{line-height:1.8}
+.hero+section .small{color:#d1d8de}
+.hero+section .check input{width:21px;height:21px}
+.tools button,button.zoom,button.zoom:hover{font-size:15px;text-decoration:underline;text-underline-offset:3px}
+button:focus-visible,label:has(input:focus-visible),textarea:focus-visible{outline:3px solid #ffda69;outline-offset:2px}
+@media(max-width:360px){
+ .compact.choices:has(input[name=window]){grid-template-columns:1fr}
+}
+
+
+.hero+section .actions{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
+.check{min-height:44px;font-size:16px;font-weight:600;gap:10px}
+button,.choice,.map,.player,legend span,textarea{border-radius:0}
+button{background:#065978;letter-spacing:.025em}
+button:hover{background:#004965}
+button.secondary{color:var(--ink);background:#383f46}
+button.secondary:hover{background:#47535d}
+.actions button:not(.secondary){background:var(--signal);color:#0a202a;min-width:148px}
+.actions button:not(.secondary):hover{background:#77e4ff}
+.actions button:disabled, .actions button:disabled:hover{background:#373d43;color:#bdc5cd}
+
+.progress{height:4px;background:#434950}
+.progress div{background:var(--signal)}
+legend{text-wrap:balance;padding-left:36px;text-indent:-36px;font-size:17px;line-height:1.65}
+legend span{text-indent:0;margin-left:0;background:none;color:#9ce6ff;border-right:1px solid #63747e;font:700 16px/1 Consolas,monospace;width:28px;height:19px;justify-items:start;vertical-align:1px}
+fieldset{border-color:var(--line)}
+.choices{gap:8px}
+.choice,.compact .choice{color:#e2e6ea;background:#30353b;border-color:transparent;min-height:46px;font-size:16px;line-height:1.5}
+.choice:hover{border-color:#76818a}
+.choice:has(:checked){background:#153945;color:#8be6ff;border-color:#51c8ea;box-shadow:none}
+textarea{background:#14171a;border-color:#69747e;color:var(--ink)}
+textarea::placeholder{color:#aab6c2}
+.player{background:#101b24}
+.frame button{background:#101b24ee;border-left:4px solid var(--signal)}
+.control input{accent-color:var(--signal)}
+.control button{color:white}
+.control button:hover{background:#233e50}
+footer{font-size:13px}
+.err{color:#ffab98}
+.choice input[type=radio]{appearance:none;width:14px;height:14px;margin:0 4px;border:1.5px solid #b0bac4;transform:rotate(45deg);border-radius:0;display:grid;place-items:center}
+.choice input:checked{border-color:var(--signal)}
+.choice input:checked:before{content:"";width:8px;height:8px;background:var(--signal)}
+@media(forced-colors:active){
+ .choice input[type=radio]{appearance:auto;transform:none}
+ .choice input:checked:before{display:none}
+}
+@media(min-width:900px){
+ main:not(.study) .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .compact.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .compact .choice{justify-content:flex-start}
+ .compact .choice:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(max-width:899px){
+ body:has(main.study) :is(header,footer){width:min(680px,96%)}
+}
+@media(max-width:600px){
+ header{padding:13px 0;gap:4px}
+ .brand{letter-spacing:0}
+ #mode{font-size:13px}
+ .hero{padding:24px 5%}
+ .hero svg{width:68%;right:-17%;mask-image:linear-gradient(90deg,transparent 4%,#000 62%)}
+ .hero .eyebrow{font-size:13px;margin-bottom:13px}
+ .meta{font-size:14px;padding-top:10px}
+
+ .small{font-size:15px}
+ .check{font-size:15px}
+ .compact .choice{padding:9px 8px}
+ .actions button:not(.secondary){min-width:0}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .compact .choice{font-size:16px}
+ .control{flex-wrap:wrap}
+}
+
+/* Desktop: keep playback and its questions in the same field of view. */
+@media(min-width:900px) and (min-height:511px){
+ body:has(main .progress + section form) :is(header,main,footer){width:min(96%,1400px)}
+ body:has(main form) header{padding:11px 0}
+ main.study:has(form) section, main:not(.study):has(form) section{padding:16px clamp(20px,2vw,32px) 22px}
+ main:has(form) .eyebrow{display:inline-flex;vertical-align:middle;margin:0 22px 16px 0}
+ main:has(form) h2{display:inline-block;vertical-align:middle;margin-bottom:16px;font-size:23px}
+ .layout{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(22px,2.3vw,36px)}
+ .layout form{container-type:inline-size}
+ form fieldset{margin-bottom:11px;padding-bottom:11px}
+ form legend{margin-bottom:8px}
+ form .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ form .choice,form .compact .choice{padding:8px 10px;min-height:44px;gap:8px;justify-content:flex-start}
+ form .actions{margin-top:10px}
+ .study form:has(input[name=height]) .actions{float:right;margin:0 0 0 14px}
+ .study form:has(input[name=height]) #guide{padding-top:10px}
+ .study .layout form fieldset{padding-bottom:9px;margin-bottom:9px}
+ .study .layout form legend{margin-bottom:6px}
+ .study .layout .choices{gap:6px}
+ form .actions button{padding:9px 22px}
+ main:not(.study) form{max-width:1180px;margin:auto}
+ body:has(main:not(.study) form) :is(header,main,footer){max-width:1244px}
+ main:not(.study) .choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ @container (min-width:365px){
+   fieldset:has(.zoom){display:grid;grid-template-columns:minmax(0,1fr) clamp(128px,33cqi,206px);gap:12px;align-items:center}
+   fieldset .zoom{margin:0}
+   fieldset .zoom .map{margin:0 0 3px}
+   fieldset .zoom + .choices{grid-template-columns:1fr}
+ }
+ @container (min-width:470px){
+   fieldset .choices:has(input[name=window]),fieldset .choices:has(input[name=ease]){grid-template-columns:repeat(3,minmax(0,1fr))}
+ }
+ @container (min-width:520px){
+   fieldset .choices:has(input[name=height]),fieldset .choices:has(input[name=pace]){grid-template-columns:repeat(4,minmax(0,1fr))}
+ }
+}
+
+@media(min-width:1200px) and (min-height:511px) and (max-height:800px){
+ body:has(main.study) header{padding:6px 0}
+ main.study:has(form) section{padding-block:10px}
+ main.study:has(form) :is(h2,.eyebrow){margin-bottom:9px}
+ .study .layout form fieldset{padding-bottom:7px;margin-bottom:7px}
+ .study .layout form fieldset:has(.zoom){grid-template-columns:minmax(0,1fr) 37%}
+}

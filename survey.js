@@ -36,12 +36,12 @@ function contours(){
   return `<svg aria-hidden="true" viewBox="0 0 600 220" fill="none" stroke="#a5efda" preserveAspectRatio="xMaxYMid slice">${paths}<circle cx="435" cy="92" r="5" fill="#ffd585" stroke="none"/></svg>`
 }
 function intro(){
-  main.innerHTML = `<div class="hero">${contours()}<div class="eyebrow">千岛湖　/　地图动画体验研究</div>
-    <h1>低空巡检航路<br>观看体验</h1><div class="meta"><span>约 3 分钟</span><span>11 道单选</span><span>1 道选填</span></div></div>
+  main.innerHTML = `<div class="hero">${contours()}<div class="eyebrow">千岛湖</div>
+    <h1>低空巡检航路<br><span>观看体验</span></h1><div class="meta"><span>共 11 道单选题，约需 3 分钟。</span></div></div>
     <section><h2>请帮我们改进这两段动画</h2>
     <p>先看 42 秒的航线环绕，再看 5 秒的试飞。两段共约 3.67 MB，都没有声音，可以暂停、拖动和反复观看。我们想知道哪里容易看懂，哪里还需要改进。拿不准就选“不太确定”。</p>
     <p class="small">参与自愿，提交前可随时关闭页面退出。仅用于课程研究。答卷将保存在境外的 Microsoft Azure，记录随机编号、屏幕宽度类别、回答、总用时及播放操作。请勿填写姓名、学号或联系方式。</p>
-    ${p.mode==='pilot'?'<p class="small">本次为预实验，答卷与正式数据分开保存。</p>':''}
+    <p class="small">请每人只填写一次。</p>
     <div class="actions"><label class="check"><input type="checkbox">我已了解以上说明，自愿参与</label>
     <button disabled>开始填写　→</button></div></section>`
   $('input').onchange = e => $('button').disabled = !e.target.checked
@@ -231,7 +231,7 @@ async function boot(){
   try{
     const cfg=await (await fetchWithTimeout('/api/study',{cache:'no-store'},35000)).json()
     if(cfg.media!=='540p'||cfg.version!==version || !['pilot','formal'].includes(cfg.mode)) throw Error()
-    $('#mode').textContent=(cfg.mode==='pilot'?'预实验':'正式调查')+' · '+version.split('-')[1]
+    $('#mode').textContent='正式问卷'
     pending='siv-azure-540-'+version+'-'+cfg.mode
     if(cfg.mode==='formal'){
       try{
