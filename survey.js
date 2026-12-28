@@ -55,7 +55,7 @@ function intro(){
 }
 function field(k,[label,...list],n){
   const map=maps[k]
-  const visual=map?`<div class="map"><img alt="航线全景图" src="./${map[0]}">${map[1].map(([x,y],j)=>`<b style="left:${x}%;top:${y}%">${list[j][0]}</b>`).join('')}</div>`:''
+  const visual=map?`<div class="map"><img alt="航线全景图" src="./${map[0].replace(".png",".webp")}">${map[1].map(([x,y],j)=>`<b style="left:${x}%;top:${y}%">${list[j][0]}</b>`).join('')}</div>`:''
   return `<fieldset><legend><span>${n}</span>${label}</legend>${map?'<button class="zoom" type="button" aria-label="放大全景图">'+visual+'放大查看</button>':''}
     <div class="choices ${n<6?'compact':''}">${list.map((v,i)=>`<label class="choice"><input type="radio" required name="${k}" value="${i+1}" ${p.answers[k]===i+1?'checked':''}>${v}</label>`).join('')}</div></fieldset>`
 }
@@ -73,7 +73,7 @@ function show(key){
       <div class="control"><button id="play">播放</button><input aria-label="视频进度" type="range" value="0" min="0" max="${duration}" step=".05">
       <span id="clock">0 / ${duration} 秒</span><button id="expand">放大</button></div>
     </div>
-    <div class="tools"><button id="again">↺ 从头看</button>${first?'<button id="end">看片尾时段</button>':''}</div>
+    <div class="tools"><button id="again">从头看</button>${first?'<button id="end">看片尾时段</button>':''}</div>
     <p class="small">${hint} 点画面可暂停，拖进度条可回看。手机上建议横屏放大。</p>
     <p class="err" id="error" role="status"></p></aside>
     <form>${fields.map((k,i)=>field(k,group[k],i+(first?1:5))).join('')}

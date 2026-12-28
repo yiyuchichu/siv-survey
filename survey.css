@@ -37,7 +37,7 @@ p{color:#e5e9ed;text-wrap:pretty}
 .hero+section p{line-height:1.8}
 .hero+section .small{color:#d1d8de}
 .hero+section .check input{width:21px;height:21px}
-.tools button,button.zoom,button.zoom:hover{font-size:15px;text-decoration:underline;text-underline-offset:3px}
+button.zoom,button.zoom:hover{font-size:15px;text-decoration:underline;text-underline-offset:3px}
 button:focus-visible,label:has(input:focus-visible),textarea:focus-visible{outline:3px solid #ffda69;outline-offset:2px}
 @media(max-width:360px){
  .compact.choices:has(input[name=window]){grid-template-columns:1fr}
@@ -49,12 +49,33 @@ button:focus-visible,label:has(input:focus-visible),textarea:focus-visible{outli
 button,.choice,.map,.player,legend span,textarea{border-radius:0}
 button{background:#065978;letter-spacing:.025em}
 button:hover{background:#004965}
-button.secondary{color:var(--ink);background:#383f46}
-button.secondary:hover{background:#47535d}
-.actions button:not(.secondary){background:var(--signal);color:#0a202a;min-width:148px}
-.actions button:not(.secondary):hover{background:#77e4ff}
-.actions button:disabled, .actions button:disabled:hover{background:#373d43;color:#bdc5cd}
-
+.tools{gap:8px;margin:10px 0 12px}
+.tools button,.actions button,button.secondary,dialog button{
+ background:#30353b;color:#e2e6ea;border:1px solid #464d54;border-radius:2px;
+ transition:filter .12s,transform .1s
+}
+.tools button{padding:0 13px;gap:8px;font-size:15px;font-weight:500;min-height:44px;background:#292e33}
+.tools button:hover{text-decoration:none}
+.tools button:before{content:"";width:16px;height:16px;background:#aec4cd;mask:var(--icon) center/contain no-repeat}
+#again{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v5h5M3.4 8a7 7 0 1 1 1 6'/%3E%3C/svg%3E")}
+#end{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 3l11 7L3 17zM15 3h2v14h-2z'/%3E%3C/svg%3E")}
+.actions button:not(.secondary){
+ background:#64cbe3;border-color:transparent;
+ color:#09222d;min-width:148px
+}
+@media(hover:hover){
+ :is(.tools,.actions,dialog) button:enabled:hover,button.secondary:hover{filter:brightness(1.1)}
+}
+:is(.tools,.actions,dialog) button:enabled:active,button.secondary:active{
+ transform:translateY(1px);filter:brightness(.9)
+}
+.actions button:disabled{background:#373d43;border-color:#4b545d;box-shadow:none;color:#bdc5cd}
+@media(max-width:420px){
+ .tools button{padding:0 10px;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .tools button,.actions button,button.secondary,dialog button{transition:none}
+}
 .progress{height:4px;background:#434950}
 .progress div{background:var(--signal)}
 legend{text-wrap:balance;padding-left:36px;text-indent:-36px;font-size:17px;line-height:1.65}
