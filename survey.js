@@ -55,8 +55,8 @@ function intro(){
 }
 function field(k,[label,...list],n){
   const map=maps[k]
-  const visual=map?`<div class="map"><img alt="航线全景图" src="./${map[0].replace(".png",".webp")}">${map[1].map(([x,y],j)=>`<b style="left:${x}%;top:${y}%">${list[j][0]}</b>`).join('')}</div>`:''
-  return `<fieldset><legend><span>${n}</span>${label}</legend>${map?'<button class="zoom" type="button" aria-label="放大全景图">'+visual+'放大查看</button>':''}
+  const visual=map?`<div class="map"><img loading="eager" fetchpriority="high" width="1920" height="1080" alt="航线全景图" src="./${map[0].replace(".png",".webp")}">${map[1].map(([x,y],j)=>`<b style="left:${x}%;top:${y}%">${list[j][0]}</b>`).join('')}</div>`:''
+  return `<fieldset><legend><span>${n}</span>${label}</legend>${map?'<button class="zoom" type="button" disabled aria-label="放大全景图">'+visual+'<span class="zoom-label">题图加载中…</span></button>':''}
     <div class="choices ${n<6?'compact':''}">${list.map((v,i)=>`<label class="choice"><input type="radio" required name="${k}" value="${i+1}" ${p.answers[k]===i+1?'checked':''}>${v}</label>`).join('')}</div></fieldset>`
 }
 function show(key){
@@ -101,8 +101,15 @@ function show(key){
     dialog.onclose=()=>dialog.remove()
     dialog.showModal()
   }
-  const img=$('.map img')
-  img.decode().then(()=>{imageOK=true;guide()}).catch(()=>{
+  const zoom=$('.zoom'), img=zoom.querySelector('img')
+  img.decode().then(()=>{
+    if(!zoom.isConnected)return
+    zoom.querySelector('.zoom-label').textContent='放大查看'
+    zoom.disabled=false
+    imageOK=true
+    guide()
+  }).catch(()=>{
+    if(!zoom.isConnected)return
     $('.zoom').outerHTML='<button class="secondary" type="button" id="retry">题图未载入，点此重试</button>'
     $('#retry').onclick=()=>{leave();show(key)}
   })
