@@ -148,7 +148,14 @@ function show(key){
     $('#start').hidden=!(v.paused&&v.currentTime===0)
   }
   async function playAt(t){
-    if(loading) return
+    if(loading){
+      // A later seek supersedes the previous one while play() is pending.
+      if(t!==undefined){
+        if(v.readyState===0)v.onloadedmetadata=()=>{v.currentTime=t;v.onloadedmetadata=null}
+        else v.currentTime=t
+      }
+      return
+    }
     loading=true
     $('#error').textContent=''
     try{
